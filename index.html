@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Tap Game</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle, #0b0c1c, #02030a);
+      font-family: Arial, sans-serif;
+    }
+
+    #circle {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #00ffcc, #0066ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 0 40px rgba(0,255,255,0.6);
+      transition: transform 0.1s;
+    }
+  </style>
+</head>
+<body>
+
+<div id="circle">0</div>
+
+<script>
+  let clicks = 0;
+  const circle = document.getElementById("circle");
+
+  circle.onclick = () => {
+    clicks++;
+    circle.innerText = clicks;
+    circle.style.transform = "scale(1.1)";
+    setTimeout(() => circle.style.transform = "scale(1)", 100);
+  };
+</script>
+
+</body>
+</html>
